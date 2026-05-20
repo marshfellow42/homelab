@@ -1,0 +1,29 @@
+services:
+  nextcloud:
+    image: lscr.io/linuxserver/nextcloud:latest
+    container_name: nextcloud
+    environment:
+      - PUID=568
+      - PGID=568
+      - TZ=America/New_York
+    volumes:
+      - ${CONFIG_PATH}/nextcloud/config:/config
+      - ${CONFIG_PATH}/nextcloud/data:/data
+    ports:
+      - 8887:443
+    restart: unless-stopped
+
+  collabora:
+    image: collabora/code
+    container_name: collabora
+    restart: unless-stopped
+    ports:
+      - 9980:9980
+    environment:
+      - TZ=America/New_York
+      - domain=office\\.example\\.com
+      - server_name=office.example.com
+      - username=admin
+      - password=adminpassword
+    volumes:
+      - ${CONFIG_PATH}/collabora:/data
